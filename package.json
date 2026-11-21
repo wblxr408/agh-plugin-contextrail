@@ -1,0 +1,68 @@
+{
+  "name": "@wblxr408/contextrail",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Configuration bundle for an independently authorized runtime.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wblxr408/agh-plugin-contextrail"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "agh.market.json"
+  ],
+  "agnes": {
+    "provides": [
+      "bundle"
+    ],
+    "metadata": {
+      "displayName": "ContextRail Evidence Handoff",
+      "summary": "Configuration bundle for an independently authorized runtime.",
+      "description": "Find the exact handoff and retrieve bounded original task evidence using the configured ContextRail MCP.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "任务交接与证据回读",
+          "summary": "配置 Bundle，配合单独配置和授权的运行组件使用。",
+          "description": "从已配置的 ContextRail MCP 找到任务交接与最新纠正，按原始引用回读取证。"
+        }
+      }
+    },
+    "bundles": {
+      "workflow": {
+        "profile": {
+          "mcp": [
+            "contextrail"
+          ],
+          "toolPolicy": {
+            "readOnly": true
+          }
+        },
+        "presets": {
+          "contextrail": {
+            "name": "contextrail",
+            "extends": "standard"
+          }
+        },
+        "launch": {
+          "title": {
+            "en": "ContextRail Evidence Handoff",
+            "zh-CN": "任务交接与证据回读"
+          },
+          "description": {
+            "en": "Find the exact handoff and retrieve bounded original task evidence using the configured ContextRail MCP.",
+            "zh-CN": "从已配置的 ContextRail MCP 找到任务交接与最新纠正，按原始引用回读取证。"
+          },
+          "preset": "contextrail",
+          "prompt": {
+            "mode": "draft",
+            "text": {
+              "en": "Find the exact handoff and retrieve bounded original task evidence using the configured ContextRail MCP.",
+              "zh-CN": "从已配置的 ContextRail MCP 找到任务交接与最新纠正，按原始引用回读取证。"
+            }
+          }
+        }
+      }
+    }
+  }
+}
